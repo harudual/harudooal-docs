@@ -28,6 +28,11 @@ jobs:
         run: npm ci
       - name: Build Quartz
         run: npx quartz build
+
+      - name: Ensure index.html is HTML
+        run: |
+          if [ -f public/index ] && [ -f public/index.html ]; then rm -f public/index; fi
+          if [ -f public/index ] && [ ! -f public/index.html ]; then mv public/index public/index.html; fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
